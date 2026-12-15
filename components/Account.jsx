@@ -2,7 +2,7 @@
 
 import { ClerkProvider, SignIn, useAuth, useClerk, useUser } from '@clerk/react';
 import { useEffect, useRef, useState } from 'react';
-import { accountsEnabled, clerkPublishableKey, syncEnabled } from '@/lib/config';
+import { accountsEnabled, basePath, clerkPublishableKey, syncEnabled } from '@/lib/config';
 import { attachAccount, detachAccount, useSyncStatus } from '@/lib/progress';
 import { createRemote } from '@/lib/remote';
 
@@ -33,7 +33,13 @@ const SYNC_TEXT = {
 export default function Account({ children }) {
   if (!accountsEnabled) return children;
   return (
-    <ClerkProvider publishableKey={clerkPublishableKey} appearance={appearance}>
+    <ClerkProvider
+      publishableKey={clerkPublishableKey}
+      appearance={appearance}
+      afterSignOutUrl={`${basePath}/`}
+      signInFallbackRedirectUrl={`${basePath}/`}
+      signUpFallbackRedirectUrl={`${basePath}/`}
+    >
       <Gate>{children}</Gate>
     </ClerkProvider>
   );
@@ -73,6 +79,10 @@ function Gate({ children }) {
   );
 }
 
+function currentPage() {
+  return typeof window === 'undefined' ? `${basePath}/` : window.location.href.split('#')[0];
+}
+
 function Splash({ text }) {
   return (
     <main className="page narrow gate">
@@ -90,7 +100,7 @@ function SignInScreen() {
         <h1 className="display">MELC 148 final drill</h1>
         <p>Sign in with your email to save your progress. You will get a 6 digit code, no password needed.</p>
       </header>
-      <SignIn routing="hash" withSignUp />
+      <SignIn routing="hash" withSignUp forceRedirectUrl={currentPage()} signUpForceRedirectUrl={currentPage()} />
     </main>
   );
 }
@@ -107,7 +117,7 @@ function AccountBar() {
         {SYNC_TEXT[sync]}
       </span>
       {email && <span className="account-email">{email}</span>}
-      <button type="button" className="linkish" onClick={() => signOut()}>
+      <button type="button" className="linkish" onClick={() => signOut({ redirectUrl: currentPage() })}>
         Sign out
       </button>
     </div>
