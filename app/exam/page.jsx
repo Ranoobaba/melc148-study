@@ -8,6 +8,7 @@ import ModelAnswer from '@/components/ModelAnswer';
 import { chapters, chapterById, parts } from '@/lib/bank';
 import { record } from '@/lib/progress';
 import { buildExam, saveCustomSession } from '@/lib/session';
+import SlideContext from '@/components/SlideContext';
 
 const SECTIONS = [
   ['mc', 'Multiple choice'],
@@ -56,8 +57,9 @@ export default function ExamPage() {
         <div className="stack" style={{ marginTop: 14, maxWidth: '60ch' }}>
           <p>
             Same shape as the midterm: 30 multiple choice, 10 true or false and 2 short answers, spread evenly over the
-            chapters you pick. The final&apos;s format has not been announced yet, so this assumes it matches. A new
-            paper is drawn every time.
+            chapters you pick. Unless you pick the midterm chapters, one short answer is a predicted big-theme question
+            that spans several lectures. The final&apos;s format has not been announced yet, so this assumes it matches.
+            A new paper is drawn every time.
           </p>
           <p className="muted">
             You get no feedback until you hand it in. The clock only counts up, so treat one lecture period as your
@@ -70,7 +72,7 @@ export default function ExamPage() {
           </button>
           {[...parts]
             .reverse()
-            .filter((p) => p.chapters.length && p.chapters.length < chapters.length)
+            .filter((p) => p.id !== 'themes' && p.chapters.length && p.chapters.length < chapters.length)
             .map((p) => (
               <button
                 key={p.id}
@@ -218,10 +220,12 @@ export default function ExamPage() {
                           <p>{q.why}</p>
                         </div>
                       )}
+                      {handedIn && <SlideContext context={q.context} />}
                     </>
                   ) : (
                     <>
                       <textarea
+                        name={`answer-${q.id}`}
                         className="draft"
                         placeholder="One paragraph."
                         aria-label={`Answer to question ${number}`}
