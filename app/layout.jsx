@@ -1,4 +1,5 @@
 import { Markazi_Text, Readex_Pro } from 'next/font/google';
+import Account from '@/components/Account';
 import './globals.css';
 
 const display = Markazi_Text({ subsets: ['latin', 'latin-ext'], variable: '--font-display', display: 'swap' });
@@ -21,7 +22,9 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Account>{children}</Account>
+      </body>
     </html>
   );
 }

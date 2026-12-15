@@ -6,6 +6,7 @@ import StarTile from '@/components/StarTile';
 import { Meter, Counts } from '@/components/Meter';
 import { chapters, allItems, isQuestion, parts } from '@/lib/bank';
 import { useProgress, tally, resetProgress } from '@/lib/progress';
+import { accountsEnabled, syncEnabled } from '@/lib/config';
 
 const questions = allItems.filter(isQuestion);
 const cardCount = allItems.length - questions.length;
@@ -106,7 +107,11 @@ export default function Home() {
             <Meter {...overall} />
             <Counts {...overall} />
             <p className="small muted" style={{ marginTop: 12 }}>
-              Progress is saved in this browser only.{' '}
+              {syncEnabled
+                ? 'Progress is saved to your account.'
+                : accountsEnabled
+                  ? 'Progress is saved in this browser, under your account.'
+                  : 'Progress is saved in this browser only.'}{' '}
               {confirmReset ? (
                 <>
                   Erase all of it?{' '}
