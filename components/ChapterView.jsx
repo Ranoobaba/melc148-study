@@ -6,6 +6,7 @@ import StarTile from '@/components/StarTile';
 import { Meter, Counts } from '@/components/Meter';
 import { chapterById, isQuestion, TYPE_LABEL, answerText } from '@/lib/bank';
 import { useProgress, tally, statusOf } from '@/lib/progress';
+import SlideContext from '@/components/SlideContext';
 
 const TABS = [
   ['wrong', 'Incorrect'],
@@ -164,6 +165,7 @@ export default function ChapterView({ id }) {
                       <b>{q.type === 'sa' ? 'Model answer' : 'Answer'}:</b> {answerText(q)}
                     </p>
                     {q.why && <p className="muted small">{q.why}</p>}
+                    <SlideContext context={q.context} />
                   </div>
                 </details>
               </li>

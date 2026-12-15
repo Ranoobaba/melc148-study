@@ -9,6 +9,7 @@ import { Meter } from '@/components/Meter';
 import { chapterById, itemById, itemsFor, answerText } from '@/lib/bank';
 import { record, readProgress } from '@/lib/progress';
 import { pick, prepare, shuffle, loadCustomSession, saveCustomSession } from '@/lib/session';
+import SlideContext from '@/components/SlideContext';
 
 const KIND = {
   mc: 'Multiple choice',
@@ -229,7 +230,7 @@ export default function StudySession() {
 
       <article className="card" key={`${current.id}-${queue.length}-${cleared}`}>
         <p className="kind">
-          {KIND[current.type]}
+          {current.sources ? 'Long answer, across lectures' : KIND[current.type]}
           {mixed ? `, ${chapterById[current.chapter].title}` : ''}
           {current.again && <span className="badge">second look</span>}
         </p>
@@ -260,6 +261,7 @@ export default function StudySession() {
                     </p>
                   )}
                 </div>
+                <SlideContext context={current.context} />
                 <div className="dock">
                   <button ref={nextRef} className="btn" onClick={() => advance(right)}>
                     {queue.length === 1 && right ? 'Finish' : 'Next question'}
@@ -286,6 +288,7 @@ export default function StudySession() {
           <>
             <h1 className="stem">{current.q}</h1>
             <textarea
+              name="draft"
               className="draft"
               placeholder="Write your paragraph here, then compare it with the model answer."
               aria-label="Your answer"

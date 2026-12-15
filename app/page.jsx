@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { useState } from 'react';
 import StarTile from '@/components/StarTile';
 import { Meter, Counts } from '@/components/Meter';
-import { chapters, allItems, isQuestion, parts } from '@/lib/bank';
+import { chapters, chapterById, allItems, isQuestion, parts } from '@/lib/bank';
 import { useProgress, tally, resetProgress } from '@/lib/progress';
 
 const questions = allItems.filter(isQuestion);
 const cardCount = allItems.length - questions.length;
 const newPart = parts.find((p) => p.id === 'final');
+const themeCount = chapterById.themes ? chapterById.themes.items.length : 0;
+const deckCount = chapters.filter((c) => c.id !== 'themes').length;
 
 export default function Home() {
   const progress = useProgress();
@@ -22,7 +24,7 @@ export default function Home() {
         <header className="masthead">
           <h1 className="display">MELC 148 final drill</h1>
           <p>
-            {questions.length} practice questions and {cardCount} flashcards, written from all {chapters.length} lecture
+            {questions.length} practice questions and {cardCount} flashcards, written from all {deckCount} lecture
             decks on bCourses. The midterm was 30 multiple choice, 10 true or false and 2 one-paragraph short answers.
           </p>
         </header>
@@ -77,6 +79,14 @@ export default function Home() {
                 the midterm.
               </span>
             </Link>
+            {themeCount > 0 && (
+              <Link className="action" href="/study?c=themes&t=sa">
+                <strong>Predicted long questions ({themeCount})</strong>
+                <span className="small muted">
+                  Big themes that cut across several lectures. Write a paragraph, then mark it against the key points.
+                </span>
+              </Link>
+            )}
             <Link
               className="action"
               href="/study?c=all&t=all&f=missed"
@@ -97,7 +107,7 @@ export default function Home() {
             <Link className="action" href="/study?c=all&t=quiz&n=30">
               <strong>Mixed set of 30, whole course</strong>
               <span className="small muted">
-                Multiple choice and true or false from all {chapters.length} chapters, weakest first.
+                Multiple choice and true or false from all {deckCount} chapters, weakest first.
               </span>
             </Link>
           </div>

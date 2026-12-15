@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 
 // The marking guide for a short answer: tick the points your paragraph covered.
@@ -14,6 +15,17 @@ export default function ModelAnswer({ item }) {
 
   return (
     <div className="model">
+      {item.sources?.length > 0 && (
+        <p className="sources small">
+          Draws on{' '}
+          {item.sources.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 && (i === item.sources.length - 1 ? ' and ' : ', ')}
+              <Link href={`/chapter/${s.id}`}>{s.title}</Link>
+            </span>
+          ))}
+        </p>
+      )}
       <h3>
         What a full answer covers ({ticked.size} of {item.points.length} ticked)
       </h3>

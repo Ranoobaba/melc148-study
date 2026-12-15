@@ -1004,3 +1004,45 @@ textarea.draft {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Slide context ---------- */
+
+.slide-context {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.slide-context-item + .slide-context-item {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.slide-context-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--turquoise);
+}
+
+.slide-context h4 {
+  margin: 2px 0 6px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.slide-context p:last-child {
+  margin: 0;
+}
+
+.model .sources {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+}
